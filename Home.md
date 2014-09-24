@@ -2,13 +2,13 @@ Welcome on the JPersis Wiki. On this page you find all chapters regarding this A
 
 # Table of contents
 
-* [I. Why JPersis?](#1-why-jpersis)
-* [II. Models](#2-models)
-* [III. Mappers](#3-mappers)
-* [IV. Example](#4-example)
-* [V. Drivers](#5-drivers)
-* [VI. Custom annotations](#6-custom-annotations)
-* [VII. Custom annotations](#7-name-converters)
+[I. Why JPersis?](#1-why-jpersis)<br />
+[II. Models](#2-models)<br />
+[III. Mappers](#3-mappers)<br />
+[IV. Example](#4-example)<br />
+[V. Drivers](#5-drivers)<br />
+[VI. Custom annotations](#6-custom-annotations)<br />
+[VII. Custom annotations](#7-name-converters)<br />
 
 <a href="#" name="1-why-jpersis"></a>
 # I. Why JPersis?
