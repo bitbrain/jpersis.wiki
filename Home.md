@@ -7,7 +7,7 @@ Welcome on the JPersis Wiki. On this page you find all chapters regarding this A
 [III. Mappers](#3-mappers)<br />
 [IV. Example](#4-example)<br />
 [V. Drivers](#5-drivers)<br />
-[VI. Custom annotations](#6-custom-annotations)<br />
+[VI. Annotations](#6-annotations)<br />
 [VII. Custom annotations](#7-name-converters)<br />
 
 <a href="#" name="1-why-jpersis"></a>
@@ -26,17 +26,83 @@ A model is a simple Java class with attributes. There are some restrictions to f
 * if a model has a custom field data type, it has to be annotated by ```@Ignored```
 * a model needs a public constructor without arguments
 
+Imagine we have a model, called ```User```, it could look something like this:
+
+```java
+public class User {
+
+    @PrimaryKey 
+    private int id;
+
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+```
+That's it. You have created a valid JPersis model, because all requirements are fullfilled.
+
 <a href="#" name="3-mappers"></a>
 # III. Mappers
+Now we need to do something with our model. We want to store, read and manipulate data. Each model needs a mapper which is responsible. To implement a mapper you have the following restrictions:
 
+* each mapper has to be annotated by a ```@Mapper``` annotation which also provides a correct class path to the model
+* each mapper has to be an interface
+* each method of the mapper needs to be annotated by a supported annotation (See [VI. Annotations](#6-annotations)).
+
+A sample mapper for our previously created model could look something like this:
+
+```java
+@Mapper("my.package.to.the.model.User")
+public interface UserMapper {
+
+   @Insert
+   boolean insert(User user);
+
+   @Delete
+   boolean delete(User user);
+
+   @Count
+   int count();
+
+   @Select(condition = "userName = $1")
+   User findByUserName(String userName);
+}
+```
+That's it! You have created your first mapper.
 <a href="#" name="4-example"></a>
 # IV. Example
+Now we want some action. We want to use a SQLite datasource. We create a driver first (provided by JPersis) and create an ```JPersis``` object:
+```java
+Driver driver = new SQLiteDriver("database.sql");
+JPersis jpersis = new JPersis(driver);
+```
+Now our application is ready to use. Let's create a user first:
+```java
+User user = new User();
+user.setName("Max");
+```
+Next we need our mapper. JPersis will create the mapper for you by using reflection magic:
+```java
+UserMapper mapper = jpersis.map(UserMapper.class);
+```
+Let's insert our user and check if it worked:
+```java
+mapper.insert(user); // returns true, seems to be okay!
+mapper.count(); // returns 1, there is a user in the database
+mapper.findByName("Max"); // Hey Max, how are you doing?
+```
 
 <a href="#" name="5-drivers"></a>
 # V. Drivers
 
-<a href="#" name="6-custom-annotations"></a>
-# VI. Custom annotations
+<a href="#" name="6-annotations"></a>
+# VI. Annotations
 
 <a href="#" name="7-name-converters"></a>
 # VII. Name converters
