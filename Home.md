@@ -97,6 +97,7 @@ mapper.insert(user); // returns true, seems to be okay!
 mapper.count(); // returns 1, there is a user in the database
 mapper.findByName("Max"); // Hey Max, how are you doing?
 ```
+Nothing more to do. JPersis created a user table internally and inserted the user into it.
 
 <a href="#" name="5-drivers"></a>
 # V. Drivers
