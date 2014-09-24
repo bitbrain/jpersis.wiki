@@ -1,1 +1,1 @@
-Welcome to the jpersis wiki!
+Welcome on the JPersis Wiki. On this page you find all chapters regarding this API.
