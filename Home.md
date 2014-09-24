@@ -101,6 +101,12 @@ Nothing more to do. JPersis created a user table internally and inserted the use
 
 <a href="#" name="5-drivers"></a>
 # V. Drivers
+To interact with the database, a so called **Driver** is required. A driver maps a general functionality to a technology based functionality (like a general insert command to an MongoDB insert). Furthermore a driver is used by annotation methods.
+
+By default, the following drivers are supported:
+* SQLiteDriver
+
+More drivers to come. They're implemented soon in different projects.
 
 <a href="#" name="6-annotations"></a>
 # VI. Annotations
