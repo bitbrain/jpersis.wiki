@@ -113,3 +113,35 @@ More drivers to come. They're implemented soon in different projects.
 
 <a href="#" name="7-name-converters"></a>
 # VII. Name converters
+It is also possible to customize conversion between Java and database names. To do so, you have to define a ```NamingConverter```. By default, the ```CamelCaseConverter``` is used:
+```
+myField -> my_field
+my_field -> myField
+MyClass -> my_collection
+my_collection -> MyCollection
+```
+To do so, implement your own converter:
+```java
+public class CustomConverter implements NamingConverter {
+   
+   @Override
+   public String collectionToJava(String name) {
+      return name;
+   }
+
+   @Override
+   public String javaToCollection(String name) {
+      return name;
+   }
+
+   @Override
+   public String fieldToJava(String name) {
+      return name;
+   }
+
+   @Override
+   public String javaToField(String name) {
+      return name;
+   }
+}
+```
