@@ -113,7 +113,7 @@ More drivers to come. They're implemented soon in different projects.
 
 <a href="#" name="7-name-converters"></a>
 # VII. Naming
-It is also possible to customize conversion between Java and database names. To do so, you have to define a ```NamingConverter```. By default, the ```CamelCaseConverter``` is used:
+It is also possible to customize conversion between Java and database names. To do so, you have to define a ```Naming```. By default, the ```CamelCaseNaming``` is used:
 ```
 myField -> my_field
 my_field -> myField
@@ -122,7 +122,7 @@ my_collection -> MyCollection
 ```
 To do so, implement your own converter:
 ```java
-public class CustomConverter implements NamingConverter {
+public class CustomNaming implements Naming {
    
    @Override
    public String collectionToJava(String name) {
@@ -147,5 +147,5 @@ public class CustomConverter implements NamingConverter {
 ```
 Afterwards you can set your converter:
 ```java
-jpersis.setNaming(new CustomConverter());
+jpersis.setNaming(new CustomNaming());
 ```
