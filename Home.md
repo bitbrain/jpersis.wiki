@@ -8,7 +8,7 @@ Welcome on the JPersis Wiki. On this page you find all chapters regarding this A
 [IV. Example](#4-example)<br />
 [V. Drivers](#5-drivers)<br />
 [VI. Annotations](#6-annotations)<br />
-[VII. Custom annotations](#7-name-converters)<br />
+[VII. Naming](#7-name-converters)<br />
 
 <a href="#" name="1-why-jpersis"></a>
 # I. Why JPersis?
@@ -112,7 +112,7 @@ More drivers to come. They're implemented soon in different projects.
 # VI. Annotations
 
 <a href="#" name="7-name-converters"></a>
-# VII. Name converters
+# VII. Naming
 It is also possible to customize conversion between Java and database names. To do so, you have to define a ```NamingConverter```. By default, the ```CamelCaseConverter``` is used:
 ```
 myField -> my_field
