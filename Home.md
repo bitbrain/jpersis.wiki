@@ -145,3 +145,7 @@ public class CustomConverter implements NamingConverter {
    }
 }
 ```
+Afterwards you can set your converter:
+```java
+jpersis.setNaming(new CustomConverter());
+```
