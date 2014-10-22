@@ -97,7 +97,12 @@ mapper.insert(user); // returns true, seems to be okay!
 mapper.count(); // returns 1, there is a user in the database
 mapper.findByName("Max"); // Hey Max, how are you doing?
 ```
-Nothing more to do. JPersis created a user table internally and inserted the user into it.
+Nothing more to do. JPersis created a user table internally and inserted the user into it. If we want to avoid custom mappers, we can fall back to default mapping:
+
+```java
+DefaultMapper<User> mapper = jpersis.default(User.class);
+Collection<User> allUsers = mapper.find();
+```
 
 <a href="#" name="5-drivers"></a>
 # V. Drivers
