@@ -9,6 +9,7 @@ Welcome on the JPersis Wiki. On this page you find all chapters regarding this A
 [V. Drivers](#5-drivers)<br />
 [VI. Annotations](#6-annotations)<br />
 [VII. Naming](#7-name-converters)<br />
+[VIII. References](#8-references)<br />
 
 <a href="#" name="1-why-jpersis"></a>
 # I. Why JPersis?
@@ -154,3 +155,17 @@ Afterwards you can set your converter:
 ```java
 jpersis.setNaming(new CustomNaming());
 ```
+# References
+<a href="#" name="8-references"></a>
+Later on, jpersis will support model references:
+```java
+public class CarPark {
+
+   @PrimaryKey
+   private String id;
+
+   @Reference("de.test.Car")
+   private Collection<Car> cars;
+}
+```
+This will give you all cars which are referenced to this object.
