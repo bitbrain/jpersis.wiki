@@ -109,10 +109,11 @@ Collection<User> allUsers = mapper.find();
 # V. Drivers
 To interact with the database, a so called **Driver** is required. A driver maps a general functionality to a technology based functionality (like a general insert command to an MongoDB insert). Furthermore a driver is used by annotation methods.
 
-By default, the following drivers are supported:
+By default, the following drivers will be supported:
 * SQLiteDriver
-
-More drivers to come. They're implemented soon in different projects.
+* MySQLDriver
+* PostgresDriver (not implemented yet)
+* MongoDriver (not implemented yet)
 
 <a href="#" name="6-annotations"></a>
 # VI. Annotations
