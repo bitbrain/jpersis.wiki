@@ -101,7 +101,7 @@ mapper.findByName("Max"); // Hey Max, how are you doing?
 Nothing more to do. JPersis created a user table internally and inserted the user into it. If we want to avoid custom mappers, we can fall back to default mapping:
 
 ```java
-DefaultMapper<User> mapper = jpersis.default(User.class);
+DefaultMapper<User> mapper = jpersis.mapDefault(User.class);
 Collection<User> allUsers = mapper.find();
 ```
 
@@ -112,7 +112,9 @@ To interact with the database, a so called **Driver** is required. A driver maps
 By default, the following drivers will be supported:
 * SQLiteDriver
 * MySQLDriver
-* PostgresDriver (not implemented yet)
+* PostgreSQLDriver
+* CassandraDriver (not implemented yet)
+* Neo4jDriver (not implemented yet)
 * MongoDriver (not implemented yet)
 
 <a href="#" name="6-annotations"></a>
